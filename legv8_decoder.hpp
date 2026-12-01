@@ -358,9 +358,9 @@ namespace LEGv8 {
 
 // we need to : 
 /* 
-- add an opcode enum
-- decode the remaining 22 instructions
+- add an opcode enum - done
+- decode the remaining 22 instructions - done but needs checking
 - write the instruction printer, map registers to x10, etc, branches to labels, etc
-- use argv[1] instead of program.bin
-- convert from big-endian after reading
+- use argv[1] instead of program.bin - done
+- convert from big-endian after reading - done but needs checking on the remote server
 */
