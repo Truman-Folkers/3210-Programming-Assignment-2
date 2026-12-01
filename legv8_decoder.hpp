@@ -206,6 +206,8 @@ namespace LEGv8 {
 			return result;
 		}
 
+		// lsl, lsr, orr, orri
+
 		if((instruction >> 21 & 0x7FF) == 0x7C0) {
 			result.format = Format::D;
 			result.immediate = sign_extend((instruction >> 12) & 0x1FF, 9);
@@ -215,14 +217,7 @@ namespace LEGv8 {
 			return result;
 		}
 
-		if((instruction >> 21 & 0x7FF) == 0x7C2) {
-			result.format = Format::D;
-			result.immediate = sign_extend((instruction >> 12) & 0x1FF, 9);
-			result.rn = (instruction >> 5) & 0x1F;
-			result.rt = instruction & 0x1F;
-			result.opcode = Opcode::LDUR;
-			return result;
-		}
+		// sub, subi, subs, subis, mul, prnt, prnl, dump, halt
 
 
 		return result;
