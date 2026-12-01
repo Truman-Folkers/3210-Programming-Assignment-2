@@ -139,7 +139,7 @@ namespace LEGv8 {
 			return result;
 		}
 
-		if((instruction >> 22 & 0x4FF) == 0x248){
+		if((instruction >> 22 & 0x3FF) == 0x248){
 			result.format = Format::I;
 			result.immediate = sign_extend((instruction >> 10) & 0xFFF, 12);
 			result.rn = (instruction >> 5) & 0x1F;
@@ -195,7 +195,24 @@ namespace LEGv8 {
 			return result;
 		}
 
-		// eor, eori
+		if((instruction >> 21 & 0x7FF) == 0x650) {
+			result.format = Format::R;
+			result.rm = (instruction >> 16) & 0x1F;
+			result.shamt = (instruction >> 10) & 0x3F;
+			result.rn = (instruction >> 5) & 0x1F;
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::EOR;
+			return result;
+		}
+
+		if((instruction >> 22 & 0x3FF) == 0x348) {
+			result.format = Format::I;
+			result.immediate = sign_extend((instruction >> 10) & 0xFFF, 12);
+			result.rn = (instruction >> 5) & 0x1F;
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::EORI;
+			return result;
+		}
 
 		if ((instruction >> 21 & 0x7FF) == 0x7C2) {
 			result.format = Format::D;
@@ -206,7 +223,44 @@ namespace LEGv8 {
 			return result;
 		}
 
-		// lsl, lsr, orr, orri
+		if((instruction >> 21 & 0x7FF) == 0x69B) {
+			result.format = Format::R;
+			result.rm = (instruction >> 16) & 0x1F;
+			result.shamt = (instruction >> 10) & 0x3F;
+			result.rn = (instruction >> 5) & 0x1F;
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::LSL;
+			return result;
+		}
+
+		if((instruction >> 21 & 0x7FF) == 0x69A) {
+			result.format = Format::R;
+			result.rm = (instruction >> 16) & 0x1F;
+			result.shamt = (instruction >> 10) & 0x3F;
+			result.rn = (instruction >> 5) & 0x1F;
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::LSR;
+			return result;
+		}
+
+		if((instruction >> 21 & 0x7FF) == 0x550) {
+			result.format = Format::R;
+			result.rm = (instruction >> 16) & 0x1F;
+			result.shamt = (instruction >> 10) & 0x3F;
+			result.rn = (instruction >> 5) & 0x1F;
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::ORR;
+			return result;
+		}
+
+		if((instruction >> 22 & 0x3FF) == 0x2C8) {
+			result.format = Format::I;
+			result.immediate = sign_extend((instruction >> 10) & 0xFFF, 12);
+			result.rn = (instruction >> 5) & 0x1F;
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::ORRI;
+			return result;
+		}
 
 		if((instruction >> 21 & 0x7FF) == 0x7C0) {
 			result.format = Format::D;
@@ -218,6 +272,83 @@ namespace LEGv8 {
 		}
 
 		// sub, subi, subs, subis, mul, prnt, prnl, dump, halt
+		if((instruction >> 21 & 0x7FF) == 0x658) {
+			result.format = Format::R;
+			result.rm = (instruction >> 16) & 0x1F;
+			result.shamt = (instruction >> 10) & 0x3F;
+			result.rn = (instruction >> 5) & 0x1F;
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::SUB;
+			return result;
+		}
+
+		if((instruction >> 22 & 0x3FF) == 0x344) {
+			result.format = Format::I;
+			result.immediate = sign_extend((instruction >> 10) & 0xFFF, 12);
+			result.rn = (instruction >> 5) & 0x1F;
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::SUBI;
+			return result;
+		}
+
+		if((instruction >> 21 & 0x7FF) == 0x758){
+			result.format = Format::R;
+			result.rm = (instruction >> 16) & 0x1F;
+			result.shamt = (instruction >> 10) & 0x3F;
+			result.rn = (instruction >> 5) & 0x1F;
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::SUBS;
+			return result;
+		}
+
+		if((instruction >> 22 & 0x3FF) == 0x3C4) {
+			result.format = Format::I;
+			result.immediate = sign_extend((instruction >> 10) & 0xFFF, 12);
+			result.rn = (instruction >> 5) & 0x1F;
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::SUBIS;
+			return result;
+		}
+
+		if((instruction >> 21 & 0x7FF) == 0x4D8) { 
+			result.format = Format::R;
+			result.rm = (instruction >> 16) & 0x1F;
+			result.shamt = (instruction >> 10) & 0x3F;
+			result.rn = (instruction >> 5) & 0x1F;
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::MUL;
+			return result;
+		}
+
+		if((instruction >> 21 & 0x7FF) == 0x7FD) { // i think these are psuedo instructions, check the vars
+			result.format = Format::R;
+			result.immediate = sign_extend((instruction >> 5) & 0x1F, 5);
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::PRNT;
+			return result;
+		}
+
+		if((instruction >> 21 & 0x7FF) == 0x7FC) { // same
+			result.format = Format::R;
+			result.immediate = sign_extend((instruction >> 5) & 0x1F, 5);
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::PRNL;
+			return result;
+		}
+
+		if((instruction >> 21 & 0x7FF) == 0x7FE) { // same
+			result.format = Format::R;
+			result.immediate = sign_extend((instruction >> 5) & 0x1F, 5);
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::DUMP;
+			return result;
+		}
+
+		if((instruction >> 21 & 0x7FF) == 0x7FF) { // same
+			result.format = Format::R;
+			result.immediate = sign_extend((instruction >> 5) & 0x1F, 5);
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::HALT;
 
 
 		return result;
