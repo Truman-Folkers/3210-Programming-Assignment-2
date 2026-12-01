@@ -23,36 +23,49 @@ namespace LEGv8 {
 		UNKNOWN,
 		ADD,
 		ADDI,
-		ANDI,
-		SUB,
 		AND,
+		ANDI,
+		B,
+		Bcond,
+		BL,
+		BR,
+		CBNZ,
+		CBZ,
+		EOR,
+		EORI,
+		LDUR,
+		LSL,
+		LSR,
 		ORR,
 		ORRI,
-		EORI,
+		STUR,
+		SUB,
 		SUBI,
 		SUBIS,
 		SUBS,
 		MUL,
-		EOR,
-		LSL,
-		LSR,
-		LDUR,
-		STUR,
-		MOVZ,
-		MOVK,
-		CMP,
-		CMPZ,
-		CBZ,
-		CBNZ,
-		B,
-		BL,
-		BR,
-		Bcond,
 		PRNT,
 		PRNL,
 		DUMP,
 		HALT
 
+	};
+
+	enum class Condition : uint8_t {
+		EQ,
+		NE,
+		HS,
+		LO,
+		MI,
+		PL,
+		VS,
+		VC,
+		HI,
+		LS,
+		GE,
+		LT,
+		GT,
+		LE,
 	};
 
 	struct DecodedInstruction {
@@ -183,6 +196,8 @@ namespace LEGv8 {
 			result.opcode = Opcode::ANDI;
 			return result;
 		}
+
+		if((instruction >> 21))
 
 		return result;
 	}
