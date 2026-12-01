@@ -129,12 +129,22 @@ namespace LEGv8 {
 			return result;
 		}
 
-		if ((instruction >> 21 & 0x7FF) == 0x7C2) {
-			result.format = Format::D;
-			result.immediate = sign_extend((instruction >> 12) & 0x1FF, 9);
+		if((instruction >> 21 & 0x7FF) == 0x450){
+			result.format = Format::R;
+			result.rm = (instruction >> 16) & 0x1F;
+			result.shamt = (instruction >> 10) & 0x3F;
 			result.rn = (instruction >> 5) & 0x1F;
-			result.rt = instruction & 0x1F;
-			result.opcode = Opcode::LDUR;
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::AND;
+			return result;
+		}
+
+		if((instruction >> 22 & 0x4FF) == 0x248){
+			result.format = Format::I;
+			result.immediate = sign_extend((instruction >> 10) & 0xFFF, 12);
+			result.rn = (instruction >> 5) & 0x1F;
+			result.rd = instruction & 0x1F;
+			result.opcode = Opcode::ANDI;
 			return result;
 		}
 
@@ -154,11 +164,18 @@ namespace LEGv8 {
 			return result;
 		}
 
-		if((instruction >> 24) == 0b10110100) {
-			result.format = Format::CB;
+		if((instruction >> 26) == 0b100101) {
+			result.format = Format::B;
+			result.immediate = sign_extend(instruction & 0x03FFFFFF, 26) << 2;
+			result.opcode = Opcode::BL;
+			return result;
+		}
+
+		if ((instruction >> 21 & 0x7FF) == 0x6B0) {
+			result.format = Format::B;
 			result.immediate = sign_extend((instruction >> 5) & 0x7FFFF, 19) << 2;
-			result.rt = instruction & 0x1F;
-			result.opcode = Opcode::CBZ;
+			result.rn = instruction & 0x1F;
+			result.opcode = Opcode::BR;
 			return result;
 		}
 
@@ -167,6 +184,25 @@ namespace LEGv8 {
 			result.immediate = sign_extend((instruction >> 5) & 0x7FFFF, 19) << 2;
 			result.rt = instruction & 0x1F;
 			result.opcode = Opcode::CBNZ;
+			return result;
+		}
+
+		if((instruction >> 24) == 0b10110100) {
+			result.format = Format::CB;
+			result.immediate = sign_extend((instruction >> 5) & 0x7FFFF, 19) << 2;
+			result.rt = instruction & 0x1F;
+			result.opcode = Opcode::CBZ;
+			return result;
+		}
+
+		// eor, eori
+
+		if ((instruction >> 21 & 0x7FF) == 0x7C2) {
+			result.format = Format::D;
+			result.immediate = sign_extend((instruction >> 12) & 0x1FF, 9);
+			result.rn = (instruction >> 5) & 0x1F;
+			result.rt = instruction & 0x1F;
+			result.opcode = Opcode::LDUR;
 			return result;
 		}
 
@@ -188,16 +224,6 @@ namespace LEGv8 {
 			return result;
 		}
 
-		if((instruction >> 22 & 0x4FF) == 0x248){
-			result.format = Format::I;
-			result.immediate = sign_extend((instruction >> 10) & 0xFFF, 12);
-			result.rn = (instruction >> 5) & 0x1F;
-			result.rd = instruction & 0x1F;
-			result.opcode = Opcode::ANDI;
-			return result;
-		}
-
-		if((instruction >> 21))
 
 		return result;
 	}
