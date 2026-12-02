@@ -1,1 +1,1 @@
-g++ -O2 -std=c++20 disasm.cpp -o disasm
+g++ -O2 -std=c++20 Main.cpp -o disasm
