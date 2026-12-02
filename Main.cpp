@@ -5,7 +5,7 @@
 #include <fstream>
 #include <iostream>
 #include <vector>
-// #include <endian.h> //will work for linux machines
+#include <endian.h> //will work for linux machines
 
 #include "legv8_decoder.hpp"
 
@@ -89,7 +89,7 @@ int main(int argc, char* argv[]) {
 
 		for (; index < nextLabelIndex; ++index) {
 			const uint32_t instruction = instructions[index];
-			// output legv8 instruction string
+            LEGv8::print_instruction(LEGv8::decode(instruction), index);
 		}
 
 		if (nextLabelIndex == length)
@@ -98,7 +98,7 @@ int main(int argc, char* argv[]) {
 		std::cout << 'L' << nextLabelIndex << ":\n";
 
 		const uint32_t instruction = instructions[index];
-		// output legv8 instruction string
+        LEGv8::print_instruction(LEGv8::decode(instruction), index);
 
 		++index;
 	}
