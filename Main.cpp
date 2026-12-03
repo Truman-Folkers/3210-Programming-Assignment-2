@@ -89,6 +89,7 @@ int main(int argc, char* argv[]) {
 
 		for (; index < nextLabelIndex; ++index) {
 			const uint32_t instruction = instructions[index];
+			std::cout << '\t';
             LEGv8::print_instruction(LEGv8::decode(instruction), index);
 		}
 
@@ -98,6 +99,7 @@ int main(int argc, char* argv[]) {
 		std::cout << 'L' << nextLabelIndex << ":\n";
 
 		const uint32_t instruction = instructions[index];
+		std::cout << '\t';
         LEGv8::print_instruction(LEGv8::decode(instruction), index);
 
 		++index;
